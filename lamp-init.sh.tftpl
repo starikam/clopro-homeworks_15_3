@@ -1,0 +1,31 @@
+#!/bin/bash
+set -eu
+host=$(hostname -s)
+ip=$(hostname -I | cut -d' ' -f1)
+cat > /var/www/html/index.html <<HTML
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сеть в Yandex Cloud</title>
+  <style>
+    body { margin: 0; background: #edf3fa; color: #102238; font: 18px/1.5 system-ui, sans-serif; }
+    main { max-width: 880px; padding: 32px 24px; margin: auto; }
+    h1 { font-size: 32px; margin: 0; }
+    code { color: #155d64; }
+    img { display: block; width: 100%; border-radius: 12px; }
+    a { color: #135a92; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Группа LAMP в Yandex Cloud</h1>
+    <p>Ответила ВМ <code id="host">$host</code> с адресом <code id="ip">$ip</code></p>
+    <a href="${image_url}"><img src="${image_url}" alt="Схема сети и балансировщика"></a>
+    <p><a href="${image_url}">Открыть схему в Object Storage</a></p>
+  </main>
+</body>
+</html>
+HTML
+systemctl enable --now apache2
